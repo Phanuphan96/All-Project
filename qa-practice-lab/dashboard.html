@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แดชบอร์ด | QA Practice Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <header class="dashboard-header">
+    <div class="dashboard-brand">
+      <div class="logo small">QA</div>
+      <span>QA Practice Lab</span>
+    </div>
+    <div class="dashboard-user">
+      <span id="user-email" data-testid="user-email">—</span>
+      <button id="logout-btn" class="btn-outline" data-testid="logout-btn">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="welcome-card" data-testid="welcome-section">
+      <h1 id="welcome-title">ยินดีต้อนรับ!</h1>
+      <p id="welcome-message">คุณเข้าสู่ระบบสำเร็จแล้ว — หน้านี้ใช้ทดสอบ Redirect และ Session</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card" data-testid="stat-test-cases">
+        <h3>Test Cases</h3>
+        <p class="stat-value">24</p>
+        <p class="stat-label">กรณีทดสอบที่แนะนำ</p>
+      </article>
+      <article class="stat-card" data-testid="stat-bugs-found">
+        <h3>Bugs Found</h3>
+        <p class="stat-value" id="bugs-count">0</p>
+        <p class="stat-label">บันทึกขณะฝึกทดสอบ</p>
+      </article>
+      <article class="stat-card" data-testid="stat-login-time">
+        <h3>Login Time</h3>
+        <p class="stat-value" id="login-time">—</p>
+        <p class="stat-label">เวลาเข้าสู่ระบบล่าสุด</p>
+      </article>
+    </section>
+
+    <section class="checklist-card">
+      <h2>Checklist สำหรับฝึกทดสอบ</h2>
+      <ul class="checklist">
+        <li>ทดสอบ Login ด้วยข้อมูลถูก/ผิด</li>
+        <li>ทดสอบ Validation ช่องว่างและรูปแบบอีเมล</li>
+        <li>ทดสอบ Lock หลังใส่รหัสผิด 5 ครั้ง</li>
+        <li>ทดสอบ Remember me และ Session หลัง Refresh</li>
+        <li>ทดสอบ Logout และ Redirect กลับหน้า Login</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

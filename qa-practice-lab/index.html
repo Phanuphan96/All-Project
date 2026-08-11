@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | QA Practice Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <aside class="hero" aria-hidden="true">
+      <div class="hero-content">
+        <span class="badge">Software Tester Practice</span>
+        <h1>ฝึกทดสอบระบบ<br>เข้าสู่ระบบ</h1>
+        <p>เว็บไซต์นี้ออกแบบมาเพื่อฝึกเขียน Test Case, ทดสอบ Manual และ Automation</p>
+        <ul class="feature-list">
+          <li>Validation ฟอร์ม</li>
+          <li>ข้อความ Error หลายแบบ</li>
+          <li>Lock account ชั่วคราว</li>
+          <li>data-testid สำหรับ Selenium / Playwright</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="login-panel">
+      <div class="login-card">
+        <header class="login-header">
+          <div class="logo" aria-hidden="true">QA</div>
+          <h2 data-testid="login-title">เข้าสู่ระบบ</h2>
+          <p class="subtitle">กรอกอีเมลและรหัสผ่านเพื่อเข้าใช้งาน</p>
+        </header>
+
+        <div id="alert-banner" class="alert hidden" role="alert" data-testid="alert-banner"></div>
+
+        <form id="login-form" novalidate data-testid="login-form">
+          <div class="field">
+            <label for="email">อีเมล</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="username"
+              placeholder="you@example.com"
+              data-testid="email-input"
+              aria-describedby="email-error"
+            >
+            <span id="email-error" class="field-error hidden" data-testid="email-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">รหัสผ่าน</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                data-testid="password-input"
+                aria-describedby="password-error"
+              >
+              <button
+                type="button"
+                id="toggle-password"
+                class="icon-btn"
+                aria-label="แสดงรหัสผ่าน"
+                data-testid="toggle-password-btn"
+              >
+                👁
+              </button>
+            </div>
+            <span id="password-error" class="field-error hidden" data-testid="password-error"></span>
+          </div>
+
+          <div class="row">
+            <label class="checkbox">
+              <input type="checkbox" id="remember" name="remember" data-testid="remember-checkbox">
+              <span>จดจำการเข้าสู่ระบบ</span>
+            </label>
+            <a href="#" id="forgot-link" class="link" data-testid="forgot-password-link">ลืมรหัสผ่าน?</a>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-primary" data-testid="login-submit-btn">
+            <span class="btn-text">เข้าสู่ระบบ</span>
+            <span class="spinner hidden" data-testid="loading-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="hint" data-testid="test-hint">
+          บัญชีทดสอบ: <code>tester@qa.lab</code> / <code>Test@1234</code>
+        </p>
+      </div>
+
+      <footer class="footer-note">
+        QA Practice Lab — ใช้ฝึก Functional, UI และ Security Testing
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
